@@ -2,13 +2,12 @@
 plugins {
     id("site.siredvin.vanilla")
     id("site.siredvin.publishing")
-    // Loom 1.18 consumes non-Loom project dependencies through the companion's exported classpath.
-    id("net.fabricmc.fabric-loom-companion")
 }
 
 val modVersion: String by extra
 val minecraftVersion: String by extra
 val modBaseName: String by extra
+val is121 = sc.current.parsed >= "1.21"
 
 baseShaking {
     projectPart.set("common")
@@ -16,8 +15,8 @@ baseShaking {
 }
 
 vanillaShaking {
-    accessWideners.add("src/main/resources/cloudsolutions-common.accesswidener")
-    accessWideners.add("src/main/resources/cloudsolutions.accesswidener")
+    accessWideners.add(rootProject.file("projects/core/versions/$minecraftVersion/src/main/resources/cloudsolutions-common.accesswidener").absolutePath)
+    accessWideners.add(rootProject.file("projects/core/src/main/resources/cloudsolutions.accesswidener").absolutePath)
     shake()
 }
 
@@ -38,18 +37,24 @@ val testMod = sourceSets.create("testMod") {
 }
 
 dependencies {
-    implementation(libs.bundles.kotlin)
-    implementation(libs.bundles.cccommon)
+    implementation(if (is121) libs121.bundles.kotlin else libs.bundles.kotlin)
+    implementation(if (is121) libs121.bundles.cccommon else libs.bundles.cccommon)
+    api(if (is121) libs121.bundles.apicommon else libs.bundles.apicommon)
     implementation(libs.bundles.db)
     implementation(libs.bundles.metrics)
-    api(libs.bundles.apicommon)
-    add(testMod.implementationConfigurationName, libs.testiarium.core)
+    if (is121) {
+        compileOnly(libs121.fabric.config) {
+            isTransitive = false
+        }
+    }
+    val testiarium = (if (is121) libs121.testiarium.core else libs.testiarium.core).get().toString()
+    add(testMod.implementationConfigurationName, testiarium)
     for (feature in listOf("test-mod", "cct-test-mod")) {
-        add(testMod.implementationConfigurationName, libs.testiarium.core.get().toString()) {
+        add(testMod.implementationConfigurationName, testiarium) {
             capabilities { requireCapability("site.siredvin:testiarium-core-$feature") }
         }
     }
-    add(testMod.compileOnlyConfigurationName, libs.bundles.cccommon)
+    add(testMod.compileOnlyConfigurationName, if (is121) libs121.bundles.cccommon else libs.bundles.cccommon)
 }
 
 tasks.named<ProcessResources>(testMod.processResourcesTaskName) {

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:lightning_rod"
+    },
+    "D": {
+      "tag": "minecraft:wool"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "R": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "pattern": [
+    "DCD",
+    "RIR",
+    "RDR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cloudsolutions:crafka_broker"
+  },
+  "show_notification": false
+}

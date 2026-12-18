@@ -32,6 +32,8 @@ modmenu = "7.2.1"
 
 # Forge dependencies
 forge = "47.4.10"
+# Buildenv looks up the NeoForge plugin version in the default catalog.
+neoforge = "21.1.265"
 forge-kotlin = "4.11.0"
 parchment = "2023.07.16"
 parchmentMc = "1.20.1"
