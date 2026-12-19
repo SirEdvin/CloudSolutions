@@ -12,7 +12,7 @@ Visit [documentation](https://docs.siredvin.site/CloudSolutions/) to know more.
 
 ## Building and testing
 
-Run the wrapper with JDK 25 and make JDKs 17 and 21 available as toolchains. Stonecutter 0.9.8 manages `core`, `fabric` and `forge`; the latter uses Forge for 1.20.1 and NeoForge for 1.21.1. Both TypeScript projects run once, outside the Minecraft matrix.
+Run the wrapper with JDK 25 and make JDKs 17 and 21 available as toolchains. Stonecutter 0.10.1 manages `core`, `fabric` and `forge`; the latter uses Forge for 1.20.1 and NeoForge for 1.21.1. Both TypeScript projects run once, outside the Minecraft matrix.
 
 ```sh
 ./gradlew --no-daemon projects tasks --all
