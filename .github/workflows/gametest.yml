@@ -2,6 +2,8 @@ name: GameTests
 
 on:
   pull_request:
+  push:
+    branches: [multiversion, "migration/**"]
 
 permissions:
   contents: read
@@ -12,20 +14,22 @@ concurrency:
 
 jobs:
   gametest:
-    name: Forge and Fabric GameTests
+    name: Forge, NeoForge and Fabric GameTests
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Java 17 toolchain
+      - name: Install Java 17 and 21 toolchains
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: |
+            17
+            21
 
-      # Loom 1.18 requires Gradle to run on Java 25; Minecraft still runs on the Java 17 toolchain.
+      # Loom 1.18 requires Gradle to run on Java 25; Minecraft still runs on the Java 17 or 21 toolchain.
       - name: Set up Java 25 launcher
         uses: actions/setup-java@v4
         with:
@@ -44,9 +48,9 @@ jobs:
         with:
           name: gametest-junit-reports
           path: |
-            projects/forge/build/test-results/cloudsolutions-gametest.xml
-            projects/forge/build/test-results/cloudsolutions-gametest.html
-            projects/fabric/build/test-results/cloudsolutions-gametest.xml
-            projects/fabric/build/test-results/cloudsolutions-gametest.html
-          if-no-files-found: warn
+            projects/forge/versions/*/build/test-results/cloudsolutions-gametest.xml
+            projects/forge/versions/*/build/test-results/cloudsolutions-gametest.html
+            projects/fabric/versions/*/build/test-results/cloudsolutions-gametest.xml
+            projects/fabric/versions/*/build/test-results/cloudsolutions-gametest.html
+          if-no-files-found: error
           retention-days: 14

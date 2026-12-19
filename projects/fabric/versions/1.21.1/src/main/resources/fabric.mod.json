@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "cloudsolutions",
+  "version": "${version}",
+  "name": "Cloud Solutions",
+  "description": "A little crazy CC:T addon that stores different data and, well, share it via internal http server!",
+  "authors": [
+    "SirEdvin"
+  ],
+  "accessWidener": "cloudsolutions.accesswidener",
+  "contact": {
+    "homepage": "https://docs.siredvin.site/",
+    "issues": "https://github.com/SirEdvin/CloudSolutions/issues",
+    "sources": "https://github.com/SirEdvin/CloudSolutions"
+  },
+  "license": "MIT",
+  "icon": "pack.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "adapter": "kotlin",
+        "value": "site.siredvin.cloudsolutions.FabricCloudSolutions"
+      }
+    ],
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "site.siredvin.cloudsolutions.FabricCloudSolutionsClient"
+      }
+    ],
+    "fabric-datagen": [
+      {
+        "adapter": "kotlin",
+        "value": "site.siredvin.cloudsolutions.data.FabricDataGenerators"
+      }
+    ]
+  },
+  "mixins": [
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric": "*",
+    "minecraft": ">=1.21.1 <1.21.2",
+    "java": ">=21",
+    "computercraft": ">=${computercraftVersion}",
+    "tweakium": ">=${tweakiumVersion}",
+    "broccolium": ">=${broccoliumVersion}"
+  }
+}
