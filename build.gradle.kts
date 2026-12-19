@@ -52,14 +52,6 @@ subprojects {
             compilerOptions.allWarningsAsErrors.set(false)
         }
         if (path.startsWith(":fabric:") || path.startsWith(":forge:")) {
-            // Stonecutter and the loader both add generated roots on the active node.
-            val resources = extensions.getByType<SourceSetContainer>().named("main").get().resources
-            gradle.projectsEvaluated {
-                resources.setSrcDirs(
-                    resources.srcDirs.filterNot { it.parentFile.name == "generated" } +
-                        listOf(file("src/generated/resources"), project.parent!!.file("src/generated/resources")),
-                )
-            }
             evaluationDependsOn(":core:$minecraftVersion")
             afterEvaluate {
                 tasks.named("processResources") { dependsOn(":core:$minecraftVersion:stonecutterGenerate") }
